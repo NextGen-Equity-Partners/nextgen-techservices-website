@@ -1,6 +1,6 @@
 # nextgen-techservices.com
 
-Statische Website (HTML/CSS/JS, kein Build). Hosting: Vercel, Projekt `nextgen-equity`. Jeder Push auf `main` geht live.
+Statische Website (HTML/CSS/JS, kein Build). Hosting: Cloudflare Pages, Projekt `nextgen-techservices-website` (Git-Anbindung). Jeder Push auf `main` geht live. Build: `mkdir dist && cp *.html dist/ && cp -r fonts dist/`, Ausgabe `dist`.
 
 - Schrift Inter lokal unter `fonts/` (kein Google-Fonts-Abruf)
 - Keine Cookies, kein Cookie-Banner
