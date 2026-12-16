@@ -4,4 +4,4 @@ Statische Website (HTML/CSS/JS, kein Build). Hosting: Vercel, Projekt `nextgen-e
 
 - Schrift Inter lokal unter `fonts/` (kein Google-Fonts-Abruf)
 - Keine Cookies, kein Cookie-Banner
-- Kontaktformular: FormSubmit (formsubmit.co)
+- Kontaktformular: eigener Dienst auf VPS1 (`https://forms.nextgen-techservices.com/api/contact?site=techservices`, Repo vertical-thoron-website, `deploy/contact-form`), Empfänger kontakt@nextgen-techservices.com (weitergeleitet an contact@)

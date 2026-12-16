@@ -358,11 +358,8 @@ footer { border-top:1px solid var(--border); padding:1.8rem 2.5rem; display:flex
     <!-- Right: Contact Form -->
     <div class="form-card rv d2">
       <div class="form-title">Nachricht senden</div>
-      <form id="contactForm" action="https://formsubmit.co/&#107;&#111;&#110;&#116;&#97;&#107;&#116;&#64;&#110;&#101;&#120;&#116;&#103;&#101;&#110;&#45;&#116;&#101;&#99;&#104;&#115;&#101;&#114;&#118;&#105;&#99;&#101;&#115;&#46;&#99;&#111;&#109;" method="POST">
-        <input type="hidden" name="_subject" value="Neue Kontaktanfrage – NextGen Tech Services">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" style="display:none">
+      <form id="contactForm" action="https://forms.nextgen-techservices.com/api/contact?site=techservices" method="POST">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="form-row">
           <div class="form-group">
             <label for="fname">Vorname</label>
@@ -393,7 +390,7 @@ footer { border-top:1px solid var(--border); padding:1.8rem 2.5rem; display:flex
         </div>
         <div class="form-group">
           <label for="message">Nachricht</label>
-          <textarea id="message" name="Nachricht" placeholder="Wie k&ouml;nnen wir Ihnen helfen?"></textarea>
+          <textarea id="message" name="Nachricht" placeholder="Wie k&ouml;nnen wir Ihnen helfen?" required></textarea>
         </div>
         <button type="submit" class="btn-submit" id="submitBtn">
           Nachricht senden
@@ -566,14 +563,24 @@ if(cf) cf.addEventListener('submit',function(e){
   var msg=document.getElementById('formSuccess');
   btn.disabled=true;
   btn.innerHTML='Wird gesendet\u2026';
-  fetch(cf.action,{method:'POST',body:new FormData(cf),headers:{'Accept':'application/json'}})
+  var fd=new FormData(cf);
+  var name=[fd.get('Vorname'),fd.get('Nachname')].map(function(v){return String(v||'').trim();}).filter(Boolean).join(' ');
+  var payload={
+    name:name||String(fd.get('E-Mail')||''),
+    email:String(fd.get('E-Mail')||''),
+    phone:String(fd.get('Telefon')||''),
+    topic:String(fd.get('Betreff')||''),
+    message:String(fd.get('Nachricht')||''),
+    _honey:String(fd.get('_honey')||'')
+  };
+  fetch(cf.action,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json'}})
   .then(function(r){
-    if(r.ok||r.status===200||r.status===302){
+    if(r.ok){
       cf.reset();
       btn.style.display='none';
       msg.style.display='block';
     } else {
-      btn.innerHTML='Fehler \u2013 bitte erneut versuchen';
+      btn.innerHTML=r.status===429?'Zu viele Anfragen \u2013 bitte sp\u00e4ter erneut':'Fehler \u2013 bitte erneut versuchen';
       btn.disabled=false;
     }
   })
